@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vegetable & Spices Production — Question Paper</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --paper: #fffef9;
+    --ink: #1a1a0e;
+    --muted: #5c5840;
+    --accent: #6b4c1e;
+    --green: #2d5a27;
+    --green-light: #e8f0e6;
+    --gold: #b8860b;
+    --border: #c8b89a;
+    --correct: #2d5a27;
+    --wrong: #8b1a1a;
+    --answer-bg: #f0f7ef;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Source Serif 4', Georgia, serif;
+    color: var(--ink);
+    min-height: 100vh;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b8860b' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  header {
+    background: var(--green);
+    color: white;
+    text-align: center;
+    padding: 2.5rem 1rem 2rem;
+    border-bottom: 4px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '🌿';
+    position: absolute; left: 2rem; top: 50%; transform: translateY(-50%);
+    font-size: 3rem; opacity: 0.25;
+  }
+  header::after {
+    content: '🌶️';
+    position: absolute; right: 2rem; top: 50%; transform: translateY(-50%);
+    font-size: 3rem; opacity: 0.25;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.3rem;
+  }
+  header p {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    font-style: italic;
+    letter-spacing: 0.05em;
+  }
+
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 1.5rem 1rem 0;
+    border-bottom: 2px solid var(--border);
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 0.7rem 2rem;
+    background: none;
+    border: 2px solid var(--border);
+    border-bottom: none;
+    cursor: pointer;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--muted);
+    border-radius: 6px 6px 0 0;
+    margin-right: 4px;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .tab-btn:hover { background: var(--green-light); color: var(--green); }
+  .tab-btn.active {
+    background: var(--paper);
+    color: var(--green);
+    border-color: var(--green);
+    border-bottom: 2px solid var(--paper);
+    position: relative;
+    bottom: -2px;
+  }
+  .tab-btn.set-c { color: var(--accent); }
+  .tab-btn.set-c.active { color: var(--accent); border-color: var(--accent); }
+
+  .set-panel { display: none; }
+  .set-panel.active { display: block; }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .set-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding: 1.5rem;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .set-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--green);
+    margin-bottom: 0.3rem;
+  }
+  .set-header.set-c h2 { color: var(--accent); }
+  .set-header p { color: var(--muted); font-size: 0.9rem; font-style: italic; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--green);
+    border-left: 4px solid var(--green);
+    padding: 0.4rem 0.8rem;
+    margin: 2rem 0 1rem;
+    background: var(--green-light);
+    border-radius: 0 4px 4px 0;
+  }
+  .set-c .section-title { color: var(--accent); border-color: var(--accent); background: #fdf3e8; }
+
+  .controls {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .ctrl-btn {
+    padding: 0.45rem 1.1rem;
+    border: 1.5px solid var(--border);
+    background: var(--paper);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-family: 'Source Serif 4', serif;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .ctrl-btn:hover { background: var(--green-light); border-color: var(--green); color: var(--green); }
+  .ctrl-btn.show-all { border-color: var(--green); color: var(--green); }
+  .ctrl-btn.hide-all { border-color: var(--wrong); color: var(--wrong); }
+
+  /* MCQ */
+  .mcq-list { list-style: none; }
+  .mcq-item {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+    transition: box-shadow 0.2s;
+  }
+  .mcq-item:hover { box-shadow: 0 3px 14px rgba(0,0,0,0.09); }
+  .mcq-q {
+    font-weight: 600;
+    margin-bottom: 0.65rem;
+    color: var(--ink);
+    line-height: 1.5;
+    font-size: 0.97rem;
+  }
+  .mcq-q span.qnum {
+    color: var(--green);
+    font-family: 'Playfair Display', serif;
+    margin-right: 0.4rem;
+  }
+  .set-c .mcq-q span.qnum { color: var(--accent); }
+  .mcq-opts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.3rem 1rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .mcq-opts span { padding: 0.15rem 0; }
+  .ans-toggle {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-style: italic;
+    padding: 0.2rem 0;
+    letter-spacing: 0.03em;
+    font-family: 'Source Serif 4', serif;
+    transition: color 0.15s;
+  }
+  .ans-toggle:hover { color: var(--green); }
+  .ans-box {
+    margin-top: 0.5rem;
+    padding: 0.5rem 0.8rem;
+    background: var(--answer-bg);
+    border-left: 3px solid var(--correct);
+    border-radius: 0 4px 4px 0;
+    font-size: 0.88rem;
+    color: var(--correct);
+    font-weight: 600;
+    display: none;
+  }
+  .ans-box.visible { display: block; }
+
+  /* Long Questions */
+  .lq-list { list-style: none; }
+  .lq-item {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .lq-header {
+    padding: 1.1rem 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    transition: background 0.15s;
+  }
+  .lq-header:hover { background: var(--green-light); }
+  .set-c .lq-header:hover { background: #fdf3e8; }
+  .lq-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--green);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .set-c .lq-num { color: var(--accent); }
+  .lq-q {
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.55;
+    flex: 1;
+  }
+  .lq-marks {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-style: italic;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+  .lq-chevron {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 1rem;
+    transition: transform 0.25s;
+    margin-top: 0.15rem;
+  }
+  .lq-item.open .lq-chevron { transform: rotate(180deg); }
+  .lq-answer {
+    display: none;
+    padding: 0 1.3rem 1.3rem 1.3rem;
+    border-top: 1px dashed var(--border);
+  }
+  .lq-item.open .lq-answer { display: block; }
+  .lq-answer-inner {
+    background: var(--answer-bg);
+    border-left: 3px solid var(--correct);
+    padding: 1rem 1.1rem;
+    border-radius: 0 6px 6px 0;
+    margin-top: 1rem;
+  }
+  .lq-answer-inner h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: 0.95rem;
+    margin-bottom: 0.6rem;
+  }
+  .lq-answer-inner p, .lq-answer-inner li {
+    font-size: 0.91rem;
+    color: var(--ink);
+    line-height: 1.75;
+    margin-bottom: 0.4rem;
+  }
+  .lq-answer-inner ul { padding-left: 1.2rem; }
+  .lq-answer-inner strong { color: var(--green); }
+  .set-c .lq-answer-inner h4 { color: var(--accent); }
+  .set-c .lq-answer-inner strong { color: var(--accent); }
+
+  .note-badge {
+    display: inline-block;
+    background: #fff3cd;
+    color: #856404;
+    font-size: 0.75rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    border: 1px solid #ffc107;
+    margin-left: 0.5rem;
+    font-style: normal;
+    vertical-align: middle;
+  }
+
+  @media (max-width: 600px) {
+    .mcq-opts { grid-template-columns: 1fr; }
+    .tab-btn { padding: 0.5rem 1rem; font-size: 0.88rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Vegetable & Spices Production Technology</h1>
+  <p>Question Paper — Set A &nbsp;|&nbsp; Set B &nbsp;|&nbsp; Set C (Easy)</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('a')">📋 Set A</button>
+  <button class="tab-btn" onclick="switchTab('b')">📋 Set B</button>
+  <button class="tab-btn set-c" onclick="switchTab('c')">🌟 Set C (Easy)</button>
+</div>
+
+<!-- ===================== SET A ===================== -->
+<div id="set-a" class="set-panel active">
+<div class="container">
+  <div class="set-header">
+    <h2>Set A — Question Paper</h2>
+    <p>Section I: 30 Multiple Choice Questions (1 mark each) &nbsp;|&nbsp; Section II: 5 Long Answer Questions (10 marks each)</p>
+  </div>
+
+  <div class="controls">
+    <button class="ctrl-btn show-all" onclick="showAllMCQ('a')">Show All MCQ Answers</button>
+    <button class="ctrl-btn hide-all" onclick="hideAllMCQ('a')">Hide All MCQ Answers</button>
+    <button class="ctrl-btn show-all" onclick="toggleAllLQ('a', true)">Expand All Long Answers</button>
+    <button class="ctrl-btn hide-all" onclick="toggleAllLQ('a', false)">Collapse All Long Answers</button>
+  </div>
+
+  <div class="section-title">Section I — Multiple Choice Questions (30 × 1 = 30 Marks)</div>
+  <ul class="mcq-list" id="mcq-a">
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">1.</span> Which of the following is the richest source of Vitamin C among vegetables?</div>
+      <div class="mcq-opts">
+        <span>a) Tomato</span><span>b) Carrot</span>
+        <span>c) Chilli</span><span>d) Spinach</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) Chilli — Chillies are one of the richest sources of Vitamin C among vegetables.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">2.</span> The family Solanaceae is also known as?</div>
+      <div class="mcq-opts">
+        <span>a) Mustard family</span><span>b) Nightshade family</span>
+        <span>c) Gourd family</span><span>d) Legume family</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Nightshade family</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">3.</span> Tomato is botanically a:</div>
+      <div class="mcq-opts">
+        <span>a) Root</span><span>b) Stem</span>
+        <span>c) Berry</span><span>d) Drupe</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) Berry — Botanically, tomato is a berry (fruit), though used as a vegetable culinarily.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">4.</span> Which variety of Brinjal is recommended for Punjab conditions?</div>
+      <div class="mcq-opts">
+        <span>a) Pusa Purple Long</span><span>b) Punjab Neelam</span>
+        <span>c) Arka Keshav</span><span>d) Annamalai</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Punjab Neelam</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">5.</span> The optimum temperature for germination of Potato seed tubers is:</div>
+      <div class="mcq-opts">
+        <span>a) 5–10°C</span><span>b) 15–20°C</span>
+        <span>c) 25–30°C</span><span>d) 30–35°C</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) 15–20°C</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">6.</span> Cucurbitaceae family is commonly known as:</div>
+      <div class="mcq-opts">
+        <span>a) Gourd family</span><span>b) Mustard family</span>
+        <span>c) Legume family</span><span>d) Carrot family</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: a) Gourd family</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">7.</span> Muskmelon belongs to which genus?</div>
+      <div class="mcq-opts">
+        <span>a) Citrullus</span><span>b) Cucumis</span>
+        <span>c) Luffa</span><span>d) Lagenaria</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Cucumis — Muskmelon is <em>Cucumis melo</em>.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">8.</span> French bean (<em>Phaseolus vulgaris</em>) is cultivated primarily for its:</div>
+      <div class="mcq-opts">
+        <span>a) Roots</span><span>b) Seeds and pods</span>
+        <span>c) Leaves</span><span>d) Stem</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Seeds and pods</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">9.</span> Cole crops belong to which family?</div>
+      <div class="mcq-opts">
+        <span>a) Apiaceae</span><span>b) Cucurbitaceae</span>
+        <span>c) Brassicaceae</span><span>d) Solanaceae</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) Brassicaceae (Crucifereae/Mustard family)</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">10.</span> The edible part of Cauliflower is called:</div>
+      <div class="mcq-opts">
+        <span>a) Head</span><span>b) Curd</span>
+        <span>c) Bulb</span><span>d) Knob</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Curd</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">11.</span> Knol-khol is also known as:</div>
+      <div class="mcq-opts">
+        <span>a) Brussels sprout</span><span>b) Kohlrabi</span>
+        <span>c) Kale</span><span>d) Collard</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Kohlrabi</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">12.</span> Onion belongs to which family?</div>
+      <div class="mcq-opts">
+        <span>a) Liliaceae / Alliaceae</span><span>b) Brassicaceae</span>
+        <span>c) Apiaceae</span><span>d) Solanaceae</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: a) Liliaceae / Alliaceae</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">13.</span> Carrot is a rich source of:</div>
+      <div class="mcq-opts">
+        <span>a) Vitamin B12</span><span>b) Beta-carotene (Vitamin A)</span>
+        <span>c) Vitamin C</span><span>d) Calcium</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Beta-carotene (Vitamin A)</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">14.</span> The botanical name of Radish is:</div>
+      <div class="mcq-opts">
+        <span>a) <em>Daucus carota</em></span><span>b) <em>Beta vulgaris</em></span>
+        <span>c) <em>Raphanus sativus</em></span><span>d) <em>Amaranthus tricolor</em></span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) <em>Raphanus sativus</em></div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">15.</span> Palak (Spinach) is primarily cultivated for its:</div>
+      <div class="mcq-opts">
+        <span>a) Roots</span><span>b) Leaves</span>
+        <span>c) Seeds</span><span>d) Stem</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Leaves</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">16.</span> Which spice is known as "Queen of Spices"?</div>
+      <div class="mcq-opts">
+        <span>a) Turmeric</span><span>b) Cardamom</span>
+        <span>c) Ginger</span><span>d) Black Pepper</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Cardamom — Cardamom is the Queen of Spices (Black Pepper is King).</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">17.</span> The yellow colour of turmeric is due to the compound:</div>
+      <div class="mcq-opts">
+        <span>a) Capsaicin</span><span>b) Piperine</span>
+        <span>c) Curcumin</span><span>d) Gingerol</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) Curcumin</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">18.</span> Ginger is propagated through:</div>
+      <div class="mcq-opts">
+        <span>a) Seeds</span><span>b) Rhizomes</span>
+        <span>c) Cuttings</span><span>d) Layering</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Rhizomes</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">19.</span> Black pepper is a:</div>
+      <div class="mcq-opts">
+        <span>a) Annual herb</span><span>b) Perennial climbing vine</span>
+        <span>c) Biennial shrub</span><span>d) Annual creeper</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Perennial climbing vine</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">20.</span> Fenugreek seeds are used as:</div>
+      <div class="mcq-opts">
+        <span>a) Only spice</span><span>b) Spice, vegetable, and medicinal herb</span>
+        <span>c) Only vegetable</span><span>d) Only medicinal</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Spice, vegetable, and medicinal herb</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">21.</span> The pungency in chilli is due to:</div>
+      <div class="mcq-opts">
+        <span>a) Lycopene</span><span>b) Capsaicin</span>
+        <span>c) Curcumin</span><span>d) Allicin</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Capsaicin</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">22.</span> Pea belongs to which family?</div>
+      <div class="mcq-opts">
+        <span>a) Brassicaceae</span><span>b) Fabaceae (Leguminosae)</span>
+        <span>c) Solanaceae</span><span>d) Cucurbitaceae</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Fabaceae (Leguminosae)</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">23.</span> The edible part of Onion is:</div>
+      <div class="mcq-opts">
+        <span>a) Taproot</span><span>b) Fleshy leaves forming bulb</span>
+        <span>c) Corm</span><span>d) Tuber</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Fleshy leaves forming bulb</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">24.</span> Watermelon belongs to genus:</div>
+      <div class="mcq-opts">
+        <span>a) Cucumis</span><span>b) Cucurbita</span>
+        <span>c) Citrullus</span><span>d) Luffa</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) Citrullus — Watermelon is <em>Citrullus lanatus</em>.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">25.</span> The botanical name of Coriander is:</div>
+      <div class="mcq-opts">
+        <span>a) <em>Trigonella foenum-graecum</em></span><span>b) <em>Coriandrum sativum</em></span>
+        <span>c) <em>Piper nigrum</em></span><span>d) <em>Zingiber officinale</em></span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) <em>Coriandrum sativum</em></div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">26.</span> Beetroot is a rich source of:</div>
+      <div class="mcq-opts">
+        <span>a) Vitamin A</span><span>b) Iron and Folate</span>
+        <span>c) Vitamin D</span><span>d) Vitamin B12</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Iron and Folate</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">27.</span> Which of the following is a perennial vegetable?</div>
+      <div class="mcq-opts">
+        <span>a) Tomato</span><span>b) Moringa (Drumstick)</span>
+        <span>c) Radish</span><span>d) French bean</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Moringa (Drumstick) — Moringa is a well-known perennial vegetable tree.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">28.</span> The scientific name of Garlic is:</div>
+      <div class="mcq-opts">
+        <span>a) <em>Allium cepa</em></span><span>b) <em>Allium sativum</em></span>
+        <span>c) <em>Allium ascalonicum</em></span><span>d) <em>Allium porrum</em></span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) <em>Allium sativum</em></div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">29.</span> Pumpkin belongs to:</div>
+      <div class="mcq-opts">
+        <span>a) <em>Cucumis</em></span><span>b) <em>Cucurbita</em></span>
+        <span>c) <em>Lagenaria</em></span><span>d) <em>Momordica</em></span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) <em>Cucurbita</em> — Pumpkin is <em>Cucurbita moschata</em> / <em>C. maxima</em>.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">30.</span> India is the largest producer and exporter of:</div>
+      <div class="mcq-opts">
+        <span>a) Potatoes</span><span>b) Spices</span>
+        <span>c) Tomatoes</span><span>d) Onions</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Spices — India is the world's largest producer, consumer, and exporter of spices.</div>
+    </li>
+
+  </ul>
+
+  <div class="section-title">Section II — Long Answer Questions (5 × 10 = 50 Marks)</div>
+  <ul class="lq-list" id="lq-a">
+
+    <li class="lq-item" id="lq-a-1">
+      <div class="lq-header" onclick="toggleLQ('lq-a-1')">
+        <span class="lq-num">Q1.</span>
+        <span class="lq-q">Discuss the importance of vegetables in human nutrition and national economy. Also explain the classification of vegetables with examples.</span>
+        <span class="lq-marks">[10 marks]</span>
+        <span class="lq-chevron">▼</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>A. Importance in Human Nutrition:</strong></p>
+          <ul>
+            <li>Vegetables are low-calorie, high-nutrient foods providing essential vitamins (A, B, C, K), minerals (Ca, Fe, K), dietary fibre, and antioxidants.</li>
+            <li>They protect against diseases such as scurvy (Vit. C), night blindness (Vit. A), anaemia (Fe), and reduce risk of cancer and cardiovascular diseases.</li>
+            <li>Leafy vegetables like Palak and Amaranth are rich in iron and are critical for combating malnutrition, especially in children and pregnant women.</li>
+            <li>Dietary fibre aids digestion, prevents constipation and colon cancer.</li>
+          </ul>
+          <p><strong>B. Importance in National Economy:</strong></p>
+          <ul>
+            <li>India is the 2nd largest vegetable producer in the world after China, contributing significantly to agricultural GDP.</li>
+            <li>Vegetables provide year-round employment in cultivation, processing, transport, and marketing.</li>
+            <li>Export of vegetables and spices earns valuable foreign exchange.</li>
+            <li>They provide higher returns per unit area compared to cereal crops, improving farmer income.</li>
+          </ul>
+          <p><strong>C. Classification of Vegetables:</strong></p>
+          <ul>
+            <li><strong>Based on Part Used:</strong> Root (carrot, radish), Tuber (potato), Bulb (onion, garlic), Leafy (spinach, amaranth), Fruit (tomato, brinjal), Seed (peas, beans), Flower (cauliflower, broccoli), Stem (kohlrabi).</li>
+            <li><strong>Based on Season:</strong> Kharif (cucumber, melons), Rabi (peas, cabbage), Zaid (some cucurbits).</li>
+            <li><strong>Based on Plant Family:</strong> Solanaceae, Cucurbitaceae, Brassicaceae, Fabaceae, Apiaceae, Liliaceae.</li>
+            <li><strong>Based on Duration:</strong> Annual (tomato, brinjal), Biennial (onion, carrot), Perennial (drumstick, asparagus).</li>
+          </ul>
+        </div>
+      </div>
+    </li>
+
+    <li class="lq-item" id="lq-a-2">
+      <div class="lq-header" onclick="toggleLQ('lq-a-2')">
+        <span class="lq-num">Q2.</span>
+        <span class="lq-q">Describe the production technology of Tomato under the following heads: climate & soil, varieties, nursery raising, transplanting, manures & fertilizers, irrigation, and harvesting.</span>
+        <span class="lq-marks">[10 marks]</span>
+        <span class="lq-chevron">▼</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <ul>
+            <li><strong>Climate & Soil:</strong> Warm climate, 21–27°C; well-drained, deep loamy or sandy loam soil, pH 6.0–7.0. Frost-sensitive.</li>
+            <li><strong>Varieties:</strong> Pusa Ruby, Pusa Sheetal, Punjab Chhuhara, Hybrid varieties like Pusa Hybrid-1, H-86.</li>
+            <li><strong>Nursery:</strong> Raised nursery beds; seed rate 400–500 g/ha; seeds sown in rows 5–8 cm apart; nursery ready in 25–30 days. Treated with Thiram @ 3 g/kg seed.</li>
+            <li><strong>Transplanting:</strong> 30-day old seedlings transplanted at spacing 60–75 cm × 45–60 cm. Kharif transplanting in June–July; Rabi in October–November.</li>
+            <li><strong>Manures & Fertilizers:</strong> FYM 25–30 t/ha; N:P:K @ 120:60:60 kg/ha. N applied in split doses — half as basal, rest as top dressing.</li>
+            <li><strong>Irrigation:</strong> First irrigation at transplanting; subsequent irrigations at 7–10 day intervals. Critical stages: flowering and fruit development. Drip irrigation recommended.</li>
+            <li><strong>Plant Protection:</strong> Damping off in nursery (Thiram drench); Early blight and Late blight (Mancozeb); Fruit borer (Chlorpyriphos).</li>
+            <li><strong>Harvesting:</strong> Fruits harvested at mature-green or breaker stage for long-distance transport; fully ripe for local market. Yield: 25–40 t/ha.</li>
+          </ul>
+        </div>
+      </div>
+    </li>
+
+    <li class="lq-item" id="lq-a-3">
+      <div class="lq-header" onclick="toggleLQ('lq-a-3')">
+        <span class="lq-num">Q3.</span>
+        <span class="lq-q">Write a detailed account of the production technology of Cucumber and Muskmelon (any two cucurbitaceous crops).</span>
+        <span class="lq-marks">[10 marks]</span>
+        <span class="lq-chevron">▼</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>Cucumber (<em>Cucumis sativus</em>):</strong></p>
+          <ul>
+            <li><strong>Climate:</strong> Warm humid climate, 25–35°C; sensitive to frost.</li>
+            <li><strong>Soil:</strong> Well-drained sandy loam, pH 6.0–7.0.</li>
+            <li><strong>Varieties:</strong> Pusa Uday, Punjab Naveen, Poinsett.</li>
+            <li><strong>Sowing:</strong> March–April (spring-summer) & July–August (kharif); spacing 1.5 m × 0.5 m on ridges; seed rate 2.5–3 kg/ha.</li>
+            <li><strong>Fertilizers:</strong> FYM 20 t/ha; N:P:K @ 100:50:50 kg/ha.</li>
+            <li><strong>Harvesting:</strong> Tender fruits harvested at 50–55 days; yield 15–20 t/ha.</li>
+          </ul>
+          <p><strong>Muskmelon (<em>Cucumis melo</em>):</strong></p>
+          <ul>
+            <li><strong>Climate:</strong> Hot, dry climate; 24–30°C. Excess humidity causes fungal diseases.</li>
+            <li><strong>Soil:</strong> Sandy loam or light loam, pH 6.5–7.5.</li>
+            <li><strong>Varieties:</strong> Pusa Madhuras, Hara Madhu, Punjab Sunheri.</li>
+            <li><strong>Sowing:</strong> February–March; spacing 1.5–2.0 m × 0.75 m.</li>
+            <li><strong>Irrigation:</strong> Stop irrigation 2 weeks before harvest for better quality and sweetness.</li>
+            <li><strong>Harvesting:</strong> 90–100 days from sowing; yield 15–20 t/ha.</li>
+          </ul>
+        </div>
+      </div>
+    </li>
+
+    <li class="lq-item" id="lq-a-4">
+      <div class="lq-header" onclick="toggleLQ('lq-a-4')">
+        <span class="lq-num">Q4.</span>
+        <span class="lq-q">Explain the production technology of Onion and Garlic under the major heads of cultivation.</span>
+        <span class="lq-marks">[10 marks]</span>
+        <span class="lq-chevron">▼</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>Onion (<em>Allium cepa</em>):</strong></p>
+          <ul>
+            <li><strong>Climate:</strong> Cool dry weather; 13–24°C for vegetative growth; long days promote bulbing.</li>
+            <li><strong>Soil:</strong> Fertile, well-drained loamy soil; pH 6.0–7.5.</li>
+            <li><strong>Varieties:</strong> Pusa Red, Agrifound Dark Red, Pusa Madhavi, Punjab Selection.</li>
+            <li><strong>Nursery:</strong> Nursery raised Oct–Nov; seedlings transplanted at 6–8 weeks at 15×10 cm spacing.</li>
+            <li><strong>Fertilizer:</strong> N:P:K @ 100:50:50 kg/ha; FYM 20–25 t/ha.</li>
+            <li><strong>Irrigation:</strong> 8–10 days interval; stop 15 days before harvest.</li>
+            <li><strong>Harvesting:</strong> When tops fall; cured in field for 7–10 days. Yield 25–30 t/ha.</li>
+          </ul>
+          <p><strong>Garlic (<em>Allium sativum</em>):</strong></p>
+          <ul>
+            <li><strong>Climate:</strong> Cool dry weather; 12–24°C; long days needed for bulb development.</li>
+            <li><strong>Soil:</strong> Well-drained fertile loamy soil.</li>
+            <li><strong>Propagation:</strong> By cloves; large, disease-free cloves used as planting material.</li>
+            <li><strong>Planting:</strong> October–November; spacing 15×10 cm; seed rate 500–600 kg/ha (cloves).</li>
+            <li><strong>Fertilizer:</strong> N:P:K @ 100:50:50 kg/ha; Sulphur @ 20–25 kg/ha improves pungency.</li>
+            <li><strong>Harvesting:</strong> 150–180 days; 3/4 of leaves turn yellow = harvest stage. Yield 8–10 t/ha.</li>
+          </ul>
+        </div>
+      </div>
+    </li>
+
+    <li class="lq-item" id="lq-a-5">
+      <div class="lq-header" onclick="toggleLQ('lq-a-5')">
+        <span class="lq-num">Q5.</span>
+        <span class="lq-q">Write detailed notes on the production technology of Turmeric and Ginger, highlighting their uses and economic importance.</span>
+        <span class="lq-marks">[10 marks]</span>
+        <span class="lq-chevron">▼</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>Turmeric (<em>Curcuma longa</em>):</strong></p>
+          <ul>
+            <li><strong>Uses:</strong> Used as spice, colourant, medicinal (anti-inflammatory, antiseptic), in cosmetics and religious ceremonies.</li>
+            <li><strong>Climate:</strong> Warm humid climate; 20–35°C; requires 1500–2250 mm rainfall or irrigation.</li>
+            <li><strong>Soil:</strong> Well-drained loamy or clay loam soil, rich in organic matter; pH 5.5–7.0.</li>
+            <li><strong>Propagation:</strong> By rhizomes (mother rhizomes and fingers); seed rate 2000–2500 kg/ha.</li>
+            <li><strong>Planting:</strong> April–May with onset of pre-monsoon showers; ridge-and-furrow system; spacing 45×30 cm.</li>
+            <li><strong>Fertilizer:</strong> FYM 25–30 t/ha; N:P:K @ 120:60:60 kg/ha; Zinc @ 25 kg/ha.</li>
+            <li><strong>Harvesting:</strong> 7–9 months; leaves turn yellow and wither. Rhizomes boiled, dried and polished. Yield 20–25 t/ha fresh.</li>
+          </ul>
+          <p><strong>Ginger (<em>Zingiber officinale</em>):</strong></p>
+          <ul>
+            <li><strong>Uses:</strong> Fresh vegetable (adrak), dried spice (sonth), medicinal (nausea, digestion, anti-inflammatory), ginger ale, oil.</li>
+            <li><strong>Climate:</strong> Hot humid climate; 25–35°C; 1500–3000 mm rainfall; partial shade tolerated.</li>
+            <li><strong>Soil:</strong> Well-drained loamy or red laterite soil; pH 5.5–6.5.</li>
+            <li><strong>Propagation:</strong> By rhizome pieces ("seed rhizomes") of 20–25 g; seed rate 1500–1800 kg/ha.</li>
+            <li><strong>Planting:</strong> April–May; spacing 30–45 cm × 20–25 cm; rhizomes planted 4–5 cm deep.</li>
+            <li><strong>Fertilizer:</strong> FYM 25–30 t/ha; N:P:K @ 75:50:50 kg/ha.</li>
+            <li><strong>Irrigation:</strong> 7–10 day intervals; mulching with dry leaves recommended to conserve moisture.</li>
+            <li><strong>Harvesting:</strong> 8–10 months (dry ginger) or 6 months (green ginger). Yield 15–25 t/ha fresh rhizomes.</li>
+          </ul>
+        </div>
+      </div>
+    </li>
+
+  </ul>
+</div>
+</div><!-- end set-a -->
+
+
+<!-- ===================== SET B ===================== -->
+<div id="set-b" class="set-panel">
+<div class="container">
+  <div class="set-header">
+    <h2>Set B — Question Paper</h2>
+    <p>Section I: 30 Multiple Choice Questions (1 mark each) &nbsp;|&nbsp; Section II: 5 Long Answer Questions (10 marks each)</p>
+  </div>
+
+  <div class="controls">
+    <button class="ctrl-btn show-all" onclick="showAllMCQ('b')">Show All MCQ Answers</button>
+    <button class="ctrl-btn hide-all" onclick="hideAllMCQ('b')">Hide All MCQ Answers</button>
+    <button class="ctrl-btn show-all" onclick="toggleAllLQ('b', true)">Expand All Long Answers</button>
+    <button class="ctrl-btn hide-all" onclick="toggleAllLQ('b', false)">Collapse All Long Answers</button>
+  </div>
+
+  <div class="section-title">Section I — Multiple Choice Questions (30 × 1 = 30 Marks)</div>
+  <ul class="mcq-list" id="mcq-b">
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">1.</span> The scientific name of Tomato is:</div>
+      <div class="mcq-opts">
+        <span>a) <em>Solanum melongena</em></span><span>b) <em>Lycopersicon esculentum</em></span>
+        <span>c) <em>Capsicum annuum</em></span><span>d) <em>Solanum tuberosum</em></span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) <em>Lycopersicon esculentum</em> (syn. <em>Solanum lycopersicum</em>)</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">2.</span> Which hormone is used to induce parthenocarpy in tomato?</div>
+      <div class="mcq-opts">
+        <span>a) Cytokinin</span><span>b) Ethylene</span>
+        <span>c) Auxin (PCPA/BNOA)</span><span>d) Gibberellin</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) Auxin (PCPA/BNOA) — Para-chlorophenoxy acetic acid is used.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">3.</span> The origin of Potato is:</div>
+      <div class="mcq-opts">
+        <span>a) India</span><span>b) Africa</span>
+        <span>c) South America (Andes)</span><span>d) Europe</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) South America (Andes) — Peru is considered the primary centre of origin.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">4.</span> Brinjal is also known as:</div>
+      <div class="mcq-opts">
+        <span>a) Eggplant / Aubergine</span><span>b) Lady's finger</span>
+        <span>c) Capsicum</span><span>d) Colocasia</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: a) Eggplant / Aubergine</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">5.</span> Capsicum differs from chilli in having:</div>
+      <div class="mcq-opts">
+        <span>a) Higher capsaicin</span><span>b) Thick, fleshy, sweet non-pungent fruits</span>
+        <span>c) Smaller fruits</span><span>d) Red colour only</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Thick, fleshy, sweet non-pungent fruits — Bell pepper/capsicum has negligible capsaicin.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">6.</span> Bottle gourd belongs to genus:</div>
+      <div class="mcq-opts">
+        <span>a) Cucumis</span><span>b) Cucurbita</span>
+        <span>c) Lagenaria</span><span>d) Luffa</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) Lagenaria — Bottle gourd is <em>Lagenaria siceraria</em>.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">7.</span> Bitter gourd (<em>Momordica charantia</em>) is cultivated primarily for its:</div>
+      <div class="mcq-opts">
+        <span>a) Roots</span><span>b) Young bitter fruits</span>
+        <span>c) Seeds</span><span>d) Leaves</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Young bitter fruits</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">8.</span> Peas are grown primarily as:</div>
+      <div class="mcq-opts">
+        <span>a) Kharif crop</span><span>b) Rabi crop</span>
+        <span>c) Zaid crop</span><span>d) All seasons</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Rabi crop — Peas prefer cool weather and are grown in winter (Rabi) season.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">9.</span> Heading in Cabbage refers to:</div>
+      <div class="mcq-opts">
+        <span>a) Flowering</span><span>b) Formation of compact leaf ball</span>
+        <span>c) Bolting</span><span>d) Root formation</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Formation of compact leaf ball</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">10.</span> Bolting in cauliflower is caused by:</div>
+      <div class="mcq-opts">
+        <span>a) High temperature and long days</span><span>b) Low temperature and long days</span>
+        <span>c) Excess irrigation</span><span>d) Nitrogen deficiency</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: a) High temperature and long days — Bolting is premature flowering triggered by heat and long days.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">11.</span> The edible part of Kohlrabi (Knol-khol) is:</div>
+      <div class="mcq-opts">
+        <span>a) Leaves</span><span>b) Enlarged stem (swollen)</span>
+        <span>c) Root</span><span>d) Flower</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Enlarged stem (swollen) — The above-ground swollen stem base is eaten.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">12.</span> Purple blotch disease in Onion is caused by:</div>
+      <div class="mcq-opts">
+        <span>a) Virus</span><span>b) Bacteria</span>
+        <span>c) <em>Alternaria porri</em></span><span>d) Nematode</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) <em>Alternaria porri</em></div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">13.</span> Carrot belongs to which family?</div>
+      <div class="mcq-opts">
+        <span>a) Brassicaceae</span><span>b) Liliaceae</span>
+        <span>c) Apiaceae (Umbelliferae)</span><span>d) Solanaceae</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) Apiaceae (Umbelliferae)</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">14.</span> Beetroot pigment (red colour) is due to:</div>
+      <div class="mcq-opts">
+        <span>a) Anthocyanin</span><span>b) Betacyanin (Betanin)</span>
+        <span>c) Lycopene</span><span>d) Carotene</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Betacyanin (Betanin)</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">15.</span> Which leafy vegetable is rich in oxalic acid?</div>
+      <div class="mcq-opts">
+        <span>a) Amaranth</span><span>b) Spinach (Palak)</span>
+        <span>c) Fenugreek leaves</span><span>d) Coriander</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Spinach (Palak) — Palak contains significant oxalic acid.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">16.</span> The botanical name of Fenugreek is:</div>
+      <div class="mcq-opts">
+        <span>a) <em>Coriandrum sativum</em></span><span>b) <em>Trigonella foenum-graecum</em></span>
+        <span>c) <em>Piper nigrum</em></span><span>d) <em>Curcuma longa</em></span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) <em>Trigonella foenum-graecum</em></div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">17.</span> Black pepper is native to:</div>
+      <div class="mcq-opts">
+        <span>a) China</span><span>b) Western Ghats of India</span>
+        <span>c) Africa</span><span>d) Brazil</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Western Ghats of India — Kerala is the largest producer.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">18.</span> The pungency of Black Pepper is due to:</div>
+      <div class="mcq-opts">
+        <span>a) Capsaicin</span><span>b) Curcumin</span>
+        <span>c) Piperine</span><span>d) Allicin</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) Piperine</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">19.</span> The "eyes" of potato are:</div>
+      <div class="mcq-opts">
+        <span>a) True seeds</span><span>b) Axillary buds on tuber</span>
+        <span>c) Roots</span><span>d) Stolons</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Axillary buds on tuber — These are the nodes from which new plants sprout.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">20.</span> Early blight of Tomato is caused by:</div>
+      <div class="mcq-opts">
+        <span>a) <em>Phytophthora infestans</em></span><span>b) <em>Alternaria solani</em></span>
+        <span>c) <em>Fusarium oxysporum</em></span><span>d) Tobacco Mosaic Virus</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) <em>Alternaria solani</em></div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">21.</span> Spices are classified primarily based on:</div>
+      <div class="mcq-opts">
+        <span>a) Colour</span><span>b) Plant part used</span>
+        <span>c) Cost</span><span>d) Size</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Plant part used — Seeds, bark, rhizome, leaf, fruit etc.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">22.</span> Which of the following is a seed spice?</div>
+      <div class="mcq-opts">
+        <span>a) Turmeric</span><span>b) Ginger</span>
+        <span>c) Coriander</span><span>d) Black Pepper</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) Coriander — Coriander seeds are the spice part used.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">23.</span> Drip irrigation is most beneficial for which crop?</div>
+      <div class="mcq-opts">
+        <span>a) Rice</span><span>b) Tomato</span>
+        <span>c) Wheat</span><span>d) Sugarcane</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Tomato — Drip irrigation saves water and reduces soil-borne diseases in tomato.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">24.</span> The minimum export quality standard for vegetables is governed by:</div>
+      <div class="mcq-opts">
+        <span>a) FSSAI</span><span>b) APEDA</span>
+        <span>c) NABARD</span><span>d) FCI</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) APEDA — Agricultural and Processed Food Products Export Development Authority.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">25.</span> Drumstick (<em>Moringa oleifera</em>) is categorized under:</div>
+      <div class="mcq-opts">
+        <span>a) Cole crops</span><span>b) Perennial vegetables</span>
+        <span>c) Root vegetables</span><span>d) Bulb crops</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Perennial vegetables</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">26.</span> Scoville scale is used to measure:</div>
+      <div class="mcq-opts">
+        <span>a) Sweetness of fruits</span><span>b) Pungency of chillies</span>
+        <span>c) Colour of spices</span><span>d) Acidity of soil</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Pungency of chillies — Scoville Heat Units (SHU) measure capsaicin levels.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">27.</span> Vernalisation is required for curd development in:</div>
+      <div class="mcq-opts">
+        <span>a) Tomato</span><span>b) Cauliflower</span>
+        <span>c) Cucumber</span><span>d) Ginger</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Cauliflower — Low temperature (vernalisation) triggers curd initiation in cauliflower.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">28.</span> Rhizome rot of Ginger is caused by:</div>
+      <div class="mcq-opts">
+        <span>a) <em>Pythium aphanidermatum</em></span><span>b) TMV</span>
+        <span>c) Aphids</span><span>d) <em>Alternaria</em></span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: a) <em>Pythium aphanidermatum</em> — This oomycete causes soft rot/rhizome rot in ginger.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">29.</span> Tip burn in cabbage is caused by:</div>
+      <div class="mcq-opts">
+        <span>a) Iron deficiency</span><span>b) Calcium deficiency</span>
+        <span>c) Phosphorus deficiency</span><span>d) Excess nitrogen</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Calcium deficiency</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">30.</span> Which compound gives Garlic its characteristic aroma?</div>
+      <div class="mcq-opts">
+        <span>a) Curcumin</span><span>b) Allicin</span>
+        <span>c) Piperine</span><span>d) Capsaicin</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Allicin</div>
+    </li>
+
+  </ul>
+
+  <div class="section-title">Section II — Long Answer Questions (5 × 10 = 50 Marks)</div>
+  <ul class="lq-list" id="lq-b">
+
+    <li class="lq-item" id="lq-b-1">
+      <div class="lq-header" onclick="toggleLQ('lq-b-1')">
+        <span class="lq-num">Q1.</span>
+        <span class="lq-q">Describe the production technology of Potato (<em>Solanum tuberosum</em>) giving details of soil, climate, varieties, seed treatment, planting, fertilization, earthing up, and harvesting.</span>
+        <span class="lq-marks">[10 marks]</span>
+        <span class="lq-chevron">▼</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <ul>
+            <li><strong>Climate:</strong> Cool season crop; 15–20°C for tuber formation; temperatures above 30°C inhibit tuber initiation; frost can damage foliage.</li>
+            <li><strong>Soil:</strong> Well-drained deep sandy loam to loamy soil; pH 5.5–6.5; avoid waterlogged conditions.</li>
+            <li><strong>Varieties:</strong> Kufri Jyoti, Kufri Chandramukhi, Kufri Sindhuri, Kufri Bahar, Kufri Pukhraj (early). Hybrid: Kufri Anand.</li>
+            <li><strong>Seed Tubers:</strong> 40–50 g tubers or cut tubers with 2–3 eyes; seed rate 25–30 quintals/ha. Treat with Mancozeb or Indofil M-45 (0.25%) before planting.</li>
+            <li><strong>Planting:</strong> October–November (plains); spacing 60×20–25 cm; depth 5–8 cm. Ridge and furrow system preferred.</li>
+            <li><strong>Fertilizers:</strong> FYM 20–25 t/ha; N:P:K @ 180:80:80 kg/ha. Full P and K + 1/3 N as basal; remaining N in two splits after earthing up.</li>
+            <li><strong>Earthing Up:</strong> Done 30 and 60 days after planting to prevent greening of tubers and improve yield. Greening causes solanine formation (toxic).</li>
+            <li><strong>Irrigation:</strong> Light irrigation at planting; critical at stolon initiation and tuber filling; total 7–10 irrigations. Stop 15 days before harvest for skin setting.</li>
+            <li><strong>Harvesting:</strong> 75–90 days (early); 100–120 days (main crop). Tops cut 15 days before; tubers dug after skin sets firm. Yield 20–35 t/ha.</li>
+            <li><strong>Storage:</strong> Store at 2–4°C, 90% RH in cold storage. Sprout inhibition: CIPC treatment.</li>
+          </ul>
+        </div>
+      </div>
+    </li>
+
+    <li class="lq-item" id="lq-b-2">
+      <div class="lq-header" onclick="toggleLQ('lq-b-2')">
+        <span class="lq-num">Q2.</span>
+        <span class="lq-q">Explain in detail the production technology of French Bean and Peas, highlighting differences in their agronomy.</span>
+        <span class="lq-marks">[10 marks]</span>
+        <span class="lq-chevron">▼</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>French Bean (<em>Phaseolus vulgaris</em>):</strong></p>
+          <ul>
+            <li><strong>Climate:</strong> Warm temperature 15–25°C; frost-sensitive; moderate rainfall.</li>
+            <li><strong>Soil:</strong> Well-drained sandy loam; pH 6.0–7.0.</li>
+            <li><strong>Varieties:</strong> Contender, Pusa Parvati, Arka Komal, Kenya Wonder.</li>
+            <li><strong>Sowing:</strong> Feb–March and Oct–Nov; spacing 45×10 cm; seed rate 80–100 kg/ha.</li>
+            <li><strong>Fertilizer:</strong> FYM 20 t/ha; N:P:K @ 25:60:40 kg/ha (low N since N-fixation).</li>
+            <li><strong>Harvesting:</strong> Pods harvested at snap stage (45–55 days); yield 8–12 t/ha.</li>
+          </ul>
+          <p><strong>Peas (<em>Pisum sativum</em>):</strong></p>
+          <ul>
+            <li><strong>Climate:</strong> Cool weather crop 10–18°C; cannot tolerate heat; Rabi season.</li>
+            <li><strong>Soil:</strong> Well-drained loamy soil; pH 6.0–7.5; tolerates light frost.</li>
+            <li><strong>Varieties:</strong> Arkel (early), Pusa Pragati, Bonneville, Lincoln, Punjab 89.</li>
+            <li><strong>Sowing:</strong> October–November; spacing 30×5–10 cm; seed rate 80–100 kg/ha; seed treated with Rhizobium inoculant.</li>
+            <li><strong>Fertilizer:</strong> FYM 20 t/ha; N:P:K @ 25:60:40 kg/ha. Rhizobium inoculation recommended.</li>
+            <li><strong>Harvesting:</strong> Pods harvested at green stage (60–70 days); yield 8–10 t/ha green pods.</li>
+          </ul>
+          <p><strong>Key Differences:</strong> French bean prefers warmer temperature; peas need cooler climate. Peas can fix more N through Rhizobium. French bean pods are harvested immature; peas can be harvested at dry seed stage too.</p>
+        </div>
+      </div>
+    </li>
+
+    <li class="lq-item" id="lq-b-3">
+      <div class="lq-header" onclick="toggleLQ('lq-b-3')">
+        <span class="lq-num">Q3.</span>
+        <span class="lq-q">Discuss the production technology of Cabbage and Cauliflower under the major aspects of cultivation.</span>
+        <span class="lq-marks">[10 marks]</span>
+        <span class="lq-chevron">▼</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>Cabbage (<em>Brassica oleracea</em> var. <em>capitata</em>):</strong></p>
+          <ul>
+            <li><strong>Climate:</strong> Cool moist climate; 15–20°C. Tolerates light frost; high temp causes bolting.</li>
+            <li><strong>Soil:</strong> Fertile loamy soil; pH 6.0–6.5; good drainage essential.</li>
+            <li><strong>Varieties:</strong> Golden Acre, Pusa Drumhead, Pusa Ageti, Pride of India, Green Express.</li>
+            <li><strong>Nursery & Transplanting:</strong> Seeds sown in August–September; transplanted Oct–Nov at 45×45 cm.</li>
+            <li><strong>Fertilizer:</strong> FYM 30 t/ha; N:P:K @ 120:60:40 kg/ha; Boron @ 1 kg/ha prevents hollow stem.</li>
+            <li><strong>Harvesting:</strong> Heads harvested when firm and compact (75–90 days after transplanting). Yield 30–50 t/ha.</li>
+          </ul>
+          <p><strong>Cauliflower (<em>Brassica oleracea</em> var. <em>botrytis</em>):</strong></p>
+          <ul>
+            <li><strong>Climate:</strong> 15–20°C for curd development; vernalisation needed for curd initiation; Classified as Early, Mid, and Late groups by temperature requirement.</li>
+            <li><strong>Varieties:</strong> Pusa Katki (early), Pusa Deepali (mid), Snowball-16 (late), Punjab Giant-35.</li>
+            <li><strong>Nursery & Transplanting:</strong> Staggered sowing June–October; transplanted at 45×45 cm.</li>
+            <li><strong>Fertilizer:</strong> FYM 30 t/ha; N:P:K @ 120:60:60 kg/ha; Molybdenum (Na-molybdate) prevents whiptail.</li>
+            <li><strong>Blanching:</strong> Tying outer leaves over curd to protect from sunlight for white colour.</li>
+            <li><strong>Harvesting:</strong> Curd harvested before it becomes ricey/loose (65–120 days). Yield 20–40 t/ha.</li>
+          </ul>
+        </div>
+      </div>
+    </li>
+
+    <li class="lq-item" id="lq-b-4">
+      <div class="lq-header" onclick="toggleLQ('lq-b-4')">
+        <span class="lq-num">Q4.</span>
+        <span class="lq-q">Describe the production technology of Carrot and Radish with special reference to their nutritional value, soil, variety, and harvesting.</span>
+        <span class="lq-marks">[10 marks]</span>
+        <span class="lq-chevron">▼</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>Carrot (<em>Daucus carota</em>):</strong></p>
+          <ul>
+            <li><strong>Nutritional Value:</strong> Excellent source of beta-carotene (Vitamin A precursor), Vitamin C, K, fibre, potassium.</li>
+            <li><strong>Climate:</strong> Cool season crop; 16–20°C; high temperature causes forking and poor colour. Low temp (&lt;10°C) gives better colour in desi varieties.</li>
+            <li><strong>Soil:</strong> Deep, loose, well-drained sandy loam or loamy soil; free from stones; pH 6.0–7.0. Heavy soils cause malformed roots.</li>
+            <li><strong>Varieties:</strong> Asiatic (Indian) type: Pusa Kesar, Pusa Meghali (desi — red/maroon, more beta-carotene). European type: Nantes, Chantenay (orange). Hybrid: Pusa Vasuda.</li>
+            <li><strong>Sowing:</strong> Rabi (Oct–Nov); European types in hills during summer. Seed rate 6–8 kg/ha; direct sown in ridges at 30×8 cm. Seed soaked 12–18 hrs improves germination.</li>
+            <li><strong>Fertilizer:</strong> FYM 20 t/ha; N:P:K @ 100:60:60 kg/ha. Avoid fresh FYM — causes forking.</li>
+            <li><strong>Harvesting:</strong> 90–100 days; roots pulled when they reach market size; Yield 25–40 t/ha.</li>
+          </ul>
+          <p><strong>Radish (<em>Raphanus sativus</em>):</strong></p>
+          <ul>
+            <li><strong>Nutritional Value:</strong> Source of Vitamin C, folate, fibre, potassium; has anti-carcinogenic isothiocyanates.</li>
+            <li><strong>Climate:</strong> Cool moist weather; 10–20°C; quick-growing crop. High temp causes pithiness.</li>
+            <li><strong>Varieties:</strong> Pusa Chetki (subtropical, summer), Pusa Desi, Japanese White, Chinese Rose (hilly areas).</li>
+            <li><strong>Sowing:</strong> August–March; spacing 30×8 cm; seed rate 10–12 kg/ha; direct sowing in ridges.</li>
+            <li><strong>Fertilizer:</strong> FYM 15–20 t/ha; N:P:K @ 100:60:40 kg/ha.</li>
+            <li><strong>Harvesting:</strong> 25–30 days (summer variety); 40–60 days (winter types); Yield 20–25 t/ha.</li>
+          </ul>
+        </div>
+      </div>
+    </li>
+
+    <li class="lq-item" id="lq-b-5">
+      <div class="lq-header" onclick="toggleLQ('lq-b-5')">
+        <span class="lq-num">Q5.</span>
+        <span class="lq-q">Explain the classification of spices and describe in detail the production technology of Fenugreek and Coriander.</span>
+        <span class="lq-marks">[10 marks]</span>
+        <span class="lq-chevron">▼</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>Classification of Spices (based on plant part used):</strong></p>
+          <ul>
+            <li><strong>Seed spices:</strong> Coriander, Fenugreek, Cumin, Fennel, Ajwain, Dill</li>
+            <li><strong>Fruit/Berry spices:</strong> Black pepper, Chilli, Cardamom, Allspice</li>
+            <li><strong>Rhizome/Root spices:</strong> Ginger, Turmeric, Horseradish</li>
+            <li><strong>Bark spices:</strong> Cinnamon, Cassia</li>
+            <li><strong>Leaf spices:</strong> Bay leaf, Curry leaf</li>
+            <li><strong>Bulb spices:</strong> Garlic, Onion</li>
+            <li><strong>Floral spices:</strong> Clove (flower buds), Saffron (stigma)</li>
+          </ul>
+          <p><strong>Fenugreek (<em>Trigonella foenum-graecum</em>):</strong></p>
+          <ul>
+            <li><strong>Uses:</strong> Seeds as spice; leaves (methi) as vegetable; medicinal — anti-diabetic, galactagogue.</li>
+            <li><strong>Climate:</strong> Cool dry weather; 10–28°C; Rabi season crop in plains.</li>
+            <li><strong>Soil:</strong> Well-drained loamy or sandy loam; pH 6.0–7.0; tolerates mild alkalinity.</li>
+            <li><strong>Varieties:</strong> Pusa Early Bunching, Kasuri Methi (small-leaved), Co-1.</li>
+            <li><strong>Sowing:</strong> October–November; seed rate 25–30 kg/ha (for seed); 35–40 kg/ha (for leaves); spacing 30×10 cm or broadcast.</li>
+            <li><strong>Fertilizer:</strong> FYM 15–20 t/ha; N:P:K @ 25:40:20 kg/ha (low N, legume family).</li>
+            <li><strong>Harvesting:</strong> Leaves: first cutting 25–30 days; Seeds: 125–130 days; Yield seeds 10–15 q/ha; Leaves 8–10 t/ha.</li>
+          </ul>
+          <p><strong>Coriander (<em>Coriandrum sativum</em>):</strong></p>
+          <ul>
+            <li><strong>Uses:</strong> Seeds as spice (whole and powder); fresh leaves (cilantro) as herb/garnish; oil used in flavouring.</li>
+            <li><strong>Climate:</strong> Warm dry climate at maturity; 20–30°C; excess moisture at seed filling causes poor yield.</li>
+            <li><strong>Soil:</strong> Well-drained loamy or medium black soil; pH 6.5–7.5.</li>
+            <li><strong>Varieties:</strong> Pusa Coriander 360, RCr-20, Rajendra Swati, GC-2.</li>
+            <li><strong>Sowing:</strong> October–November (plains); February–March (hills); seed soaked and split before sowing; seed rate 15–20 kg/ha; spacing 30×10 cm.</li>
+            <li><strong>Fertilizer:</strong> FYM 10–15 t/ha; N:P:K @ 30:30:20 kg/ha.</li>
+            <li><strong>Harvesting:</strong> Seeds harvested when 70% of umbels turn brown (90–110 days); threshed and dried. Yield 8–12 q/ha dry seeds.</li>
+          </ul>
+        </div>
+      </div>
+    </li>
+
+  </ul>
+</div>
+</div><!-- end set-b -->
+
+
+<!-- ===================== SET C (Easy) ===================== -->
+<div id="set-c" class="set-panel">
+<div class="container set-c">
+  <div class="set-header set-c">
+    <h2>Set C — Easy / Practice Set <span class="note-badge">⭐ Beginner Friendly</span></h2>
+    <p>Simple and conceptual questions based on basics of the syllabus. Great for quick revision!</p>
+  </div>
+
+  <div class="controls">
+    <button class="ctrl-btn show-all" onclick="showAllMCQ('c')" style="border-color:#6b4c1e;color:#6b4c1e;">Show All MCQ Answers</button>
+    <button class="ctrl-btn hide-all" onclick="hideAllMCQ('c')">Hide All MCQ Answers</button>
+    <button class="ctrl-btn show-all" onclick="toggleAllLQ('c', true)" style="border-color:#6b4c1e;color:#6b4c1e;">Expand All Long Answers</button>
+    <button class="ctrl-btn hide-all" onclick="toggleAllLQ('c', false)">Collapse All Long Answers</button>
+  </div>
+
+  <div class="section-title">Section I — Multiple Choice Questions (30 × 1 = 30 Marks)</div>
+  <ul class="mcq-list" id="mcq-c">
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">1.</span> Which of these is a vegetable?</div>
+      <div class="mcq-opts">
+        <span>a) Apple</span><span>b) Tomato</span>
+        <span>c) Mango</span><span>d) Guava</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Tomato (used as a vegetable in cooking)</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">2.</span> Which colour is turmeric powder?</div>
+      <div class="mcq-opts">
+        <span>a) Red</span><span>b) Yellow</span>
+        <span>c) Green</span><span>d) White</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Yellow</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">3.</span> Potato is grown from:</div>
+      <div class="mcq-opts">
+        <span>a) Seeds</span><span>b) Tubers (seed potatoes)</span>
+        <span>c) Leaves</span><span>d) Flowers</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Tubers (seed potatoes)</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">4.</span> Which part of the Onion plant do we eat?</div>
+      <div class="mcq-opts">
+        <span>a) Stem</span><span>b) Leaf</span>
+        <span>c) Bulb</span><span>d) Flower</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) Bulb</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">5.</span> Ginger is a:</div>
+      <div class="mcq-opts">
+        <span>a) Fruit</span><span>b) Leaf</span>
+        <span>c) Underground rhizome</span><span>d) Flower</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) Underground rhizome</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">6.</span> Which vegetable makes you cry when you cut it?</div>
+      <div class="mcq-opts">
+        <span>a) Tomato</span><span>b) Cabbage</span>
+        <span>c) Onion</span><span>d) Carrot</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) Onion — Releases allyl sulfenic acid which irritates the eyes.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">7.</span> Carrot is orange because of:</div>
+      <div class="mcq-opts">
+        <span>a) Iron</span><span>b) Beta-carotene</span>
+        <span>c) Vitamin C</span><span>d) Chlorophyll</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Beta-carotene</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">8.</span> The white flower-like part of Cauliflower is called:</div>
+      <div class="mcq-opts">
+        <span>a) Head</span><span>b) Curd</span>
+        <span>c) Knob</span><span>d) Tuber</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Curd</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">9.</span> Which spice is called "King of Spices"?</div>
+      <div class="mcq-opts">
+        <span>a) Turmeric</span><span>b) Ginger</span>
+        <span>c) Black Pepper</span><span>d) Cinnamon</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) Black Pepper</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">10.</span> Chilli makes food hot because of:</div>
+      <div class="mcq-opts">
+        <span>a) Curcumin</span><span>b) Capsaicin</span>
+        <span>c) Allicin</span><span>d) Piperine</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Capsaicin</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">11.</span> The crop season in India when peas are grown is called:</div>
+      <div class="mcq-opts">
+        <span>a) Kharif</span><span>b) Zaid</span>
+        <span>c) Rabi</span><span>d) Monsoon</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) Rabi (winter season)</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">12.</span> A cucumber is a member of which family?</div>
+      <div class="mcq-opts">
+        <span>a) Tomato family</span><span>b) Gourd family</span>
+        <span>c) Cabbage family</span><span>d) Pea family</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Gourd family (Cucurbitaceae)</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">13.</span> Which of these is NOT a Cole crop?</div>
+      <div class="mcq-opts">
+        <span>a) Cabbage</span><span>b) Cauliflower</span>
+        <span>c) Tomato</span><span>d) Knol-khol</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) Tomato — Tomato belongs to Solanaceae, not Cole crops (Brassicaceae).</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">14.</span> Which vegetable has green leaves we use in "saag"?</div>
+      <div class="mcq-opts">
+        <span>a) Potato</span><span>b) Spinach (Palak)</span>
+        <span>c) Cucumber</span><span>d) Brinjal</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Spinach (Palak)</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">15.</span> What is the colour of a ripe tomato?</div>
+      <div class="mcq-opts">
+        <span>a) Green</span><span>b) Yellow</span>
+        <span>c) Red</span><span>d) Purple</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) Red (due to lycopene)</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">16.</span> Watermelon is mostly:</div>
+      <div class="mcq-opts">
+        <span>a) Protein</span><span>b) Water</span>
+        <span>c) Fat</span><span>d) Starch</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Water — Watermelon is about 92% water!</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">17.</span> Garlic has a strong smell because of:</div>
+      <div class="mcq-opts">
+        <span>a) Curcumin</span><span>b) Allicin</span>
+        <span>c) Piperine</span><span>d) Capsaicin</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Allicin</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">18.</span> FYM in farming stands for:</div>
+      <div class="mcq-opts">
+        <span>a) Farm Yield Measurement</span><span>b) Farm Yard Manure</span>
+        <span>c) Fertilizer Yield Management</span><span>d) Field Year Moisture</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Farm Yard Manure</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">19.</span> Coriander leaves are also known as:</div>
+      <div class="mcq-opts">
+        <span>a) Mint</span><span>b) Cilantro / Dhania</span>
+        <span>c) Basil</span><span>d) Parsley</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Cilantro / Dhania</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">20.</span> What does "drip irrigation" do?</div>
+      <div class="mcq-opts">
+        <span>a) Floods the field</span><span>b) Delivers water directly to plant roots</span>
+        <span>c) Uses rainwater only</span><span>d) Spreads water by spraying overhead</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Delivers water directly to plant roots — saves water and is efficient.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">21.</span> Fenugreek leaves are called:</div>
+      <div class="mcq-opts">
+        <span>a) Patta gobi</span><span>b) Methi</span>
+        <span>c) Palak</span><span>d) Bathua</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Methi</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">22.</span> Cabbage is grown for its:</div>
+      <div class="mcq-opts">
+        <span>a) Root</span><span>b) Leaves forming a round head</span>
+        <span>c) Flower</span><span>d) Seed</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Leaves forming a round head</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">23.</span> Where is black pepper mostly grown in India?</div>
+      <div class="mcq-opts">
+        <span>a) Punjab</span><span>b) Kerala</span>
+        <span>c) Rajasthan</span><span>d) Bihar</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Kerala (Western Ghats)</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">24.</span> A plant that lives for more than 2 years is called:</div>
+      <div class="mcq-opts">
+        <span>a) Annual</span><span>b) Biennial</span>
+        <span>c) Perennial</span><span>d) Seasonal</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) Perennial</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">25.</span> The red colour of beetroot is due to:</div>
+      <div class="mcq-opts">
+        <span>a) Lycopene</span><span>b) Betacyanin</span>
+        <span>c) Carotene</span><span>d) Chlorophyll</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Betacyanin</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">26.</span> Which crop is known as "poor man's meat" due to its protein content?</div>
+      <div class="mcq-opts">
+        <span>a) Tomato</span><span>b) Peas / Beans</span>
+        <span>c) Carrot</span><span>d) Cucumber</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Peas / Beans — Legumes are rich in protein, hence the name.</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">27.</span> What does N-P-K stand for in fertilizers?</div>
+      <div class="mcq-opts">
+        <span>a) Nitrogen–Phosphorus–Potassium</span><span>b) Neon–Platinum–Krypton</span>
+        <span>c) Nitrogen–Protein–Keratin</span><span>d) Natural–Plant–Killer</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: a) Nitrogen–Phosphorus–Potassium</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">28.</span> Tomato and Brinjal both belong to the same family called:</div>
+      <div class="mcq-opts">
+        <span>a) Cucurbitaceae</span><span>b) Brassicaceae</span>
+        <span>c) Solanaceae</span><span>d) Fabaceae</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: c) Solanaceae</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">29.</span> Which vegetable is used to make "gajar ka halwa"?</div>
+      <div class="mcq-opts">
+        <span>a) Beetroot</span><span>b) Carrot</span>
+        <span>c) Radish</span><span>d) Turnip</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Carrot (gajar = carrot in Hindi)</div>
+    </li>
+
+    <li class="mcq-item">
+      <div class="mcq-q"><span class="qnum">30.</span> What is the main job of a nursery in vegetable farming?</div>
+      <div class="mcq-opts">
+        <span>a) Store harvested vegetables</span><span>b) Raise young seedlings for transplanting</span>
+        <span>c) Sell seeds to farmers</span><span>d) Test soil quality</span>
+      </div>
+      <button class="ans-toggle" onclick="toggleAns(this)">▶ Show Answer</button>
+      <div class="ans-box">✔ Answer: b) Raise young seedlings for transplanting</div>
+    </li>
+
+  </ul>
+
+  <div class="section-title">Section II — Long Answer Questions (5 × 10 = 50 Marks)</div>
+  <ul class="lq-list" id="lq-c">
+
+    <li class="lq-item" id="lq-c-1">
+      <div class="lq-header" onclick="toggleLQ('lq-c-1')">
+        <span class="lq-num">Q1.</span>
+        <span class="lq-q">What are vegetables? Why are they important for our health and for India's economy? Give any five examples of vegetables. <span class="note-badge">Easy</span></span>
+        <span class="lq-marks">[10 marks]</span>
+        <span class="lq-chevron">▼</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>What are Vegetables?</strong></p>
+          <p>Vegetables are edible plant parts — roots, stems, leaves, flowers, fruits, or seeds — grown for food. They are an essential part of a balanced diet and are grown widely across India in all seasons.</p>
+          <p><strong>Importance for Human Health:</strong></p>
+          <ul>
+            <li>Vegetables provide vitamins (A, B, C, K) which prevent diseases like scurvy, night blindness, and anaemia.</li>
+            <li>They are rich in minerals like Iron (Fe), Calcium (Ca), and Potassium (K).</li>
+            <li>Dietary fibre in vegetables helps digestion and prevents constipation.</li>
+            <li>Antioxidants in vegetables help prevent cancer and heart diseases.</li>
+            <li>They are low in calories but high in nutrients — ideal for maintaining healthy body weight.</li>
+          </ul>
+          <p><strong>Importance for India's Economy:</strong></p>
+          <ul>
+            <li>India is the 2nd largest vegetable producer in the world — it earns foreign exchange through exports.</li>
+            <li>Provides employment to millions in farming, transport, packaging, and processing.</li>
+            <li>Higher profit per unit area than cereal crops — improves farmer income.</li>
+            <li>Supports food processing industries (canning, pickling, dehydration).</li>
+          </ul>
+          <p><strong>Five Examples of Vegetables:</strong> Tomato, Potato, Onion, Cauliflower, Carrot.</p>
+        </div>
+      </div>
+    </li>
+
+    <li class="lq-item" id="lq-c-2">
+      <div class="lq-header" onclick="toggleLQ('lq-c-2')">
+        <span class="lq-num">Q2.</span>
+        <span class="lq-q">Write short notes on the following: (a) Tomato, (b) Potato — covering their uses, season of growing, and one important variety each. <span class="note-badge">Easy</span></span>
+        <span class="lq-marks">[10 marks]</span>
+        <span class="lq-chevron">▼</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>(a) Tomato:</strong></p>
+          <ul>
+            <li><strong>Uses:</strong> Eaten raw in salads, cooked in curries, made into ketchup, sauce, soup, and puree; rich in Vitamin C and lycopene.</li>
+            <li><strong>Season:</strong> Grown in Kharif (June–July) and Rabi (October–November) seasons. Prefers warm weather 21–27°C.</li>
+            <li><strong>Variety:</strong> Pusa Ruby — popular early variety with round, red fruits, good for market; also Hybrid Pusa Hybrid-1.</li>
+            <li><strong>Botanical Name:</strong> <em>Lycopersicon esculentum</em>; belongs to Solanaceae family.</li>
+            <li><strong>Yield:</strong> 25–40 tonnes per hectare with proper management.</li>
+          </ul>
+          <p><strong>(b) Potato:</strong></p>
+          <ul>
+            <li><strong>Uses:</strong> One of the most important food crops; eaten boiled, fried, baked; used to make chips, starch, and alcohol; excellent source of carbohydrates and Vitamin C.</li>
+            <li><strong>Season:</strong> Rabi crop in plains (October–November planting); requires cool weather 15–20°C for tuber formation.</li>
+            <li><strong>Variety:</strong> Kufri Jyoti — high yielding, popular variety; white flesh; widely grown in Punjab, UP, and Bihar.</li>
+            <li><strong>Botanical Name:</strong> <em>Solanum tuberosum</em>; belongs to Solanaceae family.</li>
+            <li><strong>Special Feature:</strong> Grown from seed tubers (not seeds); "eyes" of potato develop into new plants.</li>
+          </ul>
+        </div>
+      </div>
+    </li>
+
+    <li class="lq-item" id="lq-c-3">
+      <div class="lq-header" onclick="toggleLQ('lq-c-3')">
+        <span class="lq-num">Q3.</span>
+        <span class="lq-q">Write a simple note on any two cucurbit vegetables you know — explain what they look like, their use, and how they are grown. <span class="note-badge">Easy</span></span>
+        <span class="lq-marks">[10 marks]</span>
+        <span class="lq-chevron">▼</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>Cucurbit Vegetables:</strong> These are vegetables belonging to the Gourd family (Cucurbitaceae). They are mostly creepers and climbers with tendrils, grown in warm weather.</p>
+          <p><strong>1. Cucumber (<em>Cucumis sativus</em>):</strong></p>
+          <ul>
+            <li><strong>Appearance:</strong> Long, green, cylindrical fruit with crisp white flesh and watery content.</li>
+            <li><strong>Uses:</strong> Eaten raw in salads, raita; high water content makes it cooling; used in skin care.</li>
+            <li><strong>How grown:</strong> Seeds sown in March–April on raised ridges or in pits at 1.5m spacing. Needs warm weather (25–35°C). Water regularly. Fruits ready in 45–55 days. Yield: 15–20 t/ha.</li>
+          </ul>
+          <p><strong>2. Pumpkin (<em>Cucurbita moschata</em>):</strong></p>
+          <ul>
+            <li><strong>Appearance:</strong> Large, round or elongated orange-yellow fruit with sweet orange flesh.</li>
+            <li><strong>Uses:</strong> Cooked as vegetable; seeds eaten as snack; used in sweets; very nutritious — rich in Vitamin A.</li>
+            <li><strong>How grown:</strong> Seeds sown in pits (3–4 seeds per pit) at 2–3m spacing; warm season crop (Kharif); needs lot of space for vines to spread. Fruits mature in 70–80 days.</li>
+          </ul>
+        </div>
+      </div>
+    </li>
+
+    <li class="lq-item" id="lq-c-4">
+      <div class="lq-header" onclick="toggleLQ('lq-c-4')">
+        <span class="lq-num">Q4.</span>
+        <span class="lq-q">What are spices? Name any five spices used in Indian cooking and mention which part of the plant each spice comes from. <span class="note-badge">Easy</span></span>
+        <span class="lq-marks">[10 marks]</span>
+        <span class="lq-chevron">▼</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>What are Spices?</strong></p>
+          <p>Spices are aromatic plant products used to flavour, colour, or preserve food. They may come from seeds, fruits, bark, roots, rhizomes, leaves, or flowers of plants. India is the world's largest producer and exporter of spices and is known as the "Land of Spices."</p>
+          <p><strong>Five Important Spices and their Plant Parts:</strong></p>
+          <ul>
+            <li><strong>Turmeric (Haldi):</strong> Used as rhizome (underground stem); gives yellow colour; used in cooking and medicine. Botanical name: <em>Curcuma longa</em>.</li>
+            <li><strong>Ginger (Adrak):</strong> Used as fresh or dried rhizome; gives pungent flavour; used in tea, curries, medicine. Botanical name: <em>Zingiber officinale</em>.</li>
+            <li><strong>Black Pepper (Kali Mirch):</strong> Dried berry (fruit); gives pungent aroma; used in almost every food preparation. Called "King of Spices." Botanical name: <em>Piper nigrum</em>.</li>
+            <li><strong>Coriander (Dhania):</strong> Dried seeds used as spice; fresh leaves used as herb garnish. Botanical name: <em>Coriandrum sativum</em>.</li>
+            <li><strong>Fenugreek (Methi):</strong> Seeds used as spice; leaves used as vegetable. Slightly bitter taste; good for health. Botanical name: <em>Trigonella foenum-graecum</em>.</li>
+          </ul>
+          <p>Spices are also used in medicines, cosmetics, perfumes, and religious ceremonies.</p>
+        </div>
+      </div>
+    </li>
+
+    <li class="lq-item" id="lq-c-5">
+      <div class="lq-header" onclick="toggleLQ('lq-c-5')">
+        <span class="lq-num">Q5.</span>
+        <span class="lq-q">Name and describe any two root vegetables. Why are they important? How are they grown? <span class="note-badge">Easy</span></span>
+        <span class="lq-marks">[10 marks]</span>
+        <span class="lq-chevron">▼</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>Root Vegetables</strong> are plants we grow for their edible roots. They store food energy underground and are very nutritious.</p>
+          <p><strong>1. Carrot (<em>Daucus carota</em>):</strong></p>
+          <ul>
+            <li><strong>Appearance:</strong> Long, tapering, orange or red underground root.</li>
+            <li><strong>Importance:</strong> Excellent source of beta-carotene (Vitamin A) — good for eyes and immune system. Also contains Vitamin C and fibre. Used raw, cooked, in juices and halwa.</li>
+            <li><strong>Growing:</strong> Sown in October–November in well-loosened, deep sandy loam soil. Seeds are small and sown directly in rows (30 × 8 cm). Ready to harvest in 90–100 days. Yield: 25–40 t/ha. Popular variety: Pusa Kesar.</li>
+          </ul>
+          <p><strong>2. Radish (<em>Raphanus sativus</em>):</strong></p>
+          <ul>
+            <li><strong>Appearance:</strong> White or red, round or elongated root with pungent taste.</li>
+            <li><strong>Importance:</strong> Rich in Vitamin C and fibre; good for digestion and liver health. Leaves are also used as vegetable (mooli ka saag). Used in salads, parathas, and pickles.</li>
+            <li><strong>Growing:</strong> Quick-growing crop; sown August–March; cool weather preferred; ready in just 25–30 days (summer variety). Soil should be deep and loose so root grows straight. Variety: Pusa Chetki (summer type).</li>
+          </ul>
+        </div>
+      </div>
+    </li>
+
+  </ul>
+</div>
+</div><!-- end set-c -->
+
+<script>
+  function switchTab(set) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.set-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('set-' + set).classList.add('active');
+    const btns = document.querySelectorAll('.tab-btn');
+    if (set === 'a') btns[0].classList.add('active');
+    else if (set === 'b') btns[1].classList.add('active');
+    else btns[2].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleAns(btn) {
+    const box = btn.nextElementSibling;
+    const showing = box.classList.toggle('visible');
+    btn.textContent = showing ? '▼ Hide Answer' : '▶ Show Answer';
+  }
+
+  function showAllMCQ(set) {
+    document.querySelectorAll('#mcq-' + set + ' .ans-box').forEach(b => b.classList.add('visible'));
+    document.querySelectorAll('#mcq-' + set + ' .ans-toggle').forEach(b => b.textContent = '▼ Hide Answer');
+  }
+
+  function hideAllMCQ(set) {
+    document.querySelectorAll('#mcq-' + set + ' .ans-box').forEach(b => b.classList.remove('visible'));
+    document.querySelectorAll('#mcq-' + set + ' .ans-toggle').forEach(b => b.textContent = '▶ Show Answer');
+  }
+
+  function toggleLQ(id) {
+    document.getElementById(id).classList.toggle('open');
+  }
+
+  function toggleAllLQ(set, open) {
+    document.querySelectorAll('#lq-' + set + ' .lq-item').forEach(item => {
+      if (open) item.classList.add('open');
+      else item.classList.remove('open');
+    });
+  }
+</script>
+
+</body>
+</html>
